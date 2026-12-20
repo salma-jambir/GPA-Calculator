@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA Calculator</title>
+  <meta name="description" content="Calculate your semester and cumulative GPA on a 4.0 scale and see the grades you need to reach a target.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>GPA calculator</h1>
+      <p>Enter your courses. Your GPA updates as you type.</p>
+    </header>
+
+    <section class="result" aria-live="polite">
+      <div class="result-main">
+        <span class="gpa" id="cumGpa">0.00</span>
+        <span class="of">of 4.00</span>
+      </div>
+      <div class="scale" role="img" aria-label="GPA on a scale from 0 to 4">
+        <div class="scale-fill" id="scaleFill"></div>
+      </div>
+      <dl class="stats">
+        <div><dt>This semester</dt><dd id="semGpa">0.00</dd></div>
+        <div><dt>Semester credits</dt><dd id="semCredits">0</dd></div>
+        <div><dt>Total credits</dt><dd id="totalCredits">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>This semester's courses</h2>
+      <div class="rows" id="rows"></div>
+      <div class="actions">
+        <button type="button" id="addBtn" class="primary">Add course</button>
+        <button type="button" id="clearBtn" class="ghost">Clear all</button>
+      </div>
+    </section>
+
+    <section class="card two">
+      <div>
+        <h2>Previous results</h2>
+        <p class="hint">Optional. Add your GPA and credits from earlier semesters to get a cumulative GPA.</p>
+        <label>Previous GPA <input type="number" id="prevGpa" min="0" max="4" step="0.01" placeholder="e.g. 3.80"></label>
+        <label>Previous credits <input type="number" id="prevCredits" min="0" step="1" placeholder="e.g. 90"></label>
+      </div>
+      <div>
+        <h2>Reach a target</h2>
+        <p class="hint">See the average grade you need in your next courses.</p>
+        <label>Target GPA <input type="number" id="targetGpa" min="0" max="4" step="0.01" placeholder="e.g. 3.90"></label>
+        <label>Next credits <input type="number" id="nextCredits" min="1" step="1" placeholder="e.g. 15"></label>
+        <p class="answer" id="targetAnswer">Enter a target and credits.</p>
+      </div>
+    </section>
+
+    <footer>Uses the 4.0 scale: A 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, F 0.0. Your data stays in this browser.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
